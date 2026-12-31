@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14050b" />
+  <title>Sorry Kanak — From Gulshan</title>
+  <meta name="description" content="Ek chhota sa sorry Kanak ke liye, Gulshan ki taraf se. A blooming rose made of 'I love you'." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=gen15" />
+</head>
+<body>
+  <!-- Ambient falling petals & stardust background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Soft ambient radial glow layers -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Top floating control -->
+  <header class="top-bar">
+    <button id="musicToggle" class="icon-btn" type="button" aria-label="Toggle gentle music" title="Music On/Off">
+      <span class="btn-icon" id="musicIcon">♪</span>
+      <span class="btn-label" id="musicLabel">Sound Off</span>
+    </button>
+  </header>
+
+  <!-- Intro Envelope Overlay -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="wax-seal" aria-hidden="true">
+        <span>♥</span>
+      </div>
+      <p class="intro-kicker">FOR <span id="introToName">KANAK</span></p>
+      <h1 id="introTitle" class="intro-title">Sorry Kanak, sach mein...</h1>
+      <p class="intro-sub">Pata hai tumhe lagta hai main sirf sota rehta hoon aur time nahi deta. Ek baar dil se padh lo.</p>
+      <button id="openLetterBtn" class="primary-btn pulse-glow" type="button">
+        <span>Open My Heart</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content: 4-Page Notebook with Real 3D Page-Flip Animation -->
+  <main id="mainContent" class="main-content book-shell" hidden>
+    <div class="book-stage" id="bookStage">
+      <div class="book-spine" aria-hidden="true"></div>
+
+      <!-- Page 1: The Rose -->
+      <section class="book-page is-active" data-page="0" id="roseSection" aria-label="Page 1: The Rose">
+        <div class="page-sheet">
+          <div class="page-crease" aria-hidden="true"></div>
+          <div class="page-inner page-hero">
+            <p class="eyebrow">A ROSE MADE OF “I LOVE YOU”</p>
+            <h1 class="hero-title">
+              I'm Really Sorry, <span id="heroToName" class="accent-script">Kanak</span>
+            </h1>
+            <p class="hero-subtitle">
+              Neend ke chakkar mein wait karaya, sorry. Har petal mein sirf <strong>I love you</strong> hai.
+            </p>
+
+            <!-- Interactive Rose Canvas Stage (unchanged!) -->
+            <div class="rose-stage" id="roseStage">
+              <div class="rose-aura" aria-hidden="true"></div>
+              <canvas
+                id="roseCanvas"
+                width="900"
+                height="1080"
+                role="img"
+                aria-label="A blooming red rose illustration made entirely from repeating I love you text"
+              ></canvas>
+              <div class="rose-caption">
+                <span>Hold the rose to drop Kanak hearts ♥</span>
+              </div>
+            </div>
+
+            <div class="rose-actions">
+              <button id="rebloomBtn" class="secondary-btn small" type="button">
+                <span>Bloom Again</span>
+              </button>
+              <button id="downloadRoseBtn" class="secondary-btn small" type="button">
+                <span>Save Rose Image</span>
+              </button>
+            </div>
+          </div>
+          <span class="page-corner-num">01</span>
+        </div>
+      </section>
+
+      <!-- Page 2: Apology Letter -->
+      <section class="book-page" data-page="1" id="letterSection" aria-label="Page 2: Dil Ki Baat">
+        <div class="page-sheet">
+          <div class="page-crease" aria-hidden="true"></div>
+          <div class="page-inner page-letter">
+            <div class="card-ornament" aria-hidden="true">✦ ♥ ✦</div>
+            <h2 class="section-title">Dil Ki Baat</h2>
+            <div class="letter-body" id="letterBody">
+              <p>
+                <strong id="letterGreeting">Dear Kanak,</strong>
+              </p>
+              <p>
+                Pata hai tumhe bura lag raha hai ki main proper time nahi de paata aur aksar bas sote rehta hoon. Sach bolun toh tum bilkul sahi ho — meri hi galti hai.
+              </p>
+              <p>
+                Jab tum baat karna chahti ho aur main so jata hoon, tumhe ignored feel hota hoga. I'm really, genuinely sorry for that.
+              </p>
+              <p>
+                Koi excuse nahi — tumhari smile aur waqt neend se kahin zyada important hai. Ab uth kar, jaag kar, tumhe woh time dunga jo tum deserve karti ho.
+              </p>
+            </div>
+            <div class="letter-signoff">
+              <p class="signoff-small">Always yours,</p>
+              <p class="signoff-name" id="letterFromName">Gulshan</p>
+            </div>
+          </div>
+          <span class="page-corner-num">02</span>
+        </div>
+      </section>
+
+      <!-- Page 3: Promises -->
+      <section class="book-page" data-page="2" id="promisesSection" aria-label="Page 3: Promises">
+        <div class="page-sheet">
+          <div class="page-crease" aria-hidden="true"></div>
+          <div class="page-inner page-promises">
+            <div class="section-heading">
+              <p class="eyebrow">MY PROMISE TO YOU</p>
+              <h2 class="section-title">Aage Se Kya Badlega</h2>
+            </div>
+            <div class="promises-grid">
+              <div class="promise-card">
+                <div class="promise-num">01</div>
+                <h3>Alarm Lagakar Bhi Uthunga</h3>
+                <p>Tumhara call ya text ho aur main so jaun — ab repeat nahi hoga.</p>
+              </div>
+              <div class="promise-card">
+                <div class="promise-num">02</div>
+                <h3>Quality Time Sirf Tumhara</h3>
+                <p>Roz bina distraction properly time nikalunga, sirf tumhare liye.</p>
+              </div>
+              <div class="promise-card">
+                <div class="promise-num">03</div>
+                <h3>Neend Routine Mein</h3>
+                <p>Sleep schedule sudharunga taaki jab zaroorat ho main active rahun.</p>
+              </div>
+              <div class="promise-card">
+                <div class="promise-num">04</div>
+                <h3>Sirf Baatein Nahi, Actions</h3>
+                <p>Dekh lena Kanak — Gulshan ab tumhari smile ke liye jaagega.</p>
+              </div>
+            </div>
+          </div>
+          <span class="page-corner-num">03</span>
+        </div>
+      </section>
+
+      <!-- Page 4: Forgiveness -->
+      <section class="book-page" data-page="3" id="forgiveSection" aria-label="Page 4: Forgiveness">
+        <div class="page-sheet">
+          <div class="page-crease" aria-hidden="true"></div>
+          <div class="page-inner page-forgive">
+            <p class="eyebrow">ONE SMALL QUESTION</p>
+            <h2 class="section-title">Kya Mujhe Maaf Kar Dogi?</h2>
+            <p class="forgive-subtitle">
+              Ab 'so gaya tha' excuse band! Time chahiye toh bilkul lo — main yahin jag kar wait karunga.
+            </p>
+
+            <div class="forgive-buttons" id="forgiveButtons">
+              <button id="forgiveYesBtn" class="primary-btn" type="button">
+                Haan, Maaf Kiya ♥
+              </button>
+              <button id="forgiveWaitBtn" class="secondary-btn" type="button">
+                Thoda Time Chahiye 🥺
+              </button>
+            </div>
+
+            <!-- Response States -->
+            <div id="responseYes" class="response-box success" hidden>
+              <div class="response-emoji" aria-hidden="true">🌹</div>
+              <h3>Thank You Kanak!</h3>
+              <p>
+                Bahut sukoon mila. Ab neend chhod ke ek proper call aur tumhari favourite treat meri taraf se pending hai! I love you endlessly. — Gulshan
+              </p>
+              <button id="celebrateAgainBtn" class="secondary-btn small" type="button">
+                Send More Petals ✦
+              </button>
+            </div>
+
+            <div id="responseWait" class="response-box gentle" hidden>
+              <div class="response-emoji" aria-hidden="true">🤍</div>
+              <h3>Bilkul, Jitna Time Chahiye Lo</h3>
+              <p>
+                Samajhta hoon Kanak. Is baar so nahi raha hoon — yahin jaag kar tumhare message ka wait kar raha hoon.
+              </p>
+              <button id="forgiveReadyBtn" class="primary-btn small" type="button">
+                Ab Thoda Better Lag Raha Hai ♥
+              </button>
+            </div>
+
+            <p class="page-footer-note">Made with love &amp; zero sleep-excuses — Gulshan for Kanak.</p>
+          </div>
+          <span class="page-corner-num">04</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Notebook Page Navigation Bar -->
+    <nav class="book-nav" aria-label="Book pages">
+      <button id="prevPageBtn" class="nav-btn" type="button" disabled>
+        <span aria-hidden="true">←</span>
+        <span>Prev</span>
+      </button>
+
+      <div class="page-dots" id="pageDots" aria-label="Page indicator">
+        <button class="page-dot is-active" type="button" data-go="0" aria-label="Go to page 1"></button>
+        <button class="page-dot" type="button" data-go="1" aria-label="Go to page 2"></button>
+        <button class="page-dot" type="button" data-go="2" aria-label="Go to page 3"></button>
+        <button class="page-dot" type="button" data-go="3" aria-label="Go to page 4"></button>
+        <span class="page-counter" id="pageCounter">1 / 4</span>
+      </div>
+
+      <button id="nextPageBtn" class="nav-btn primary" type="button">
+        <span>Next</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=gen11"></script>
+</body>
+</html>
